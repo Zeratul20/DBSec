@@ -39,8 +39,8 @@ def javascript_injection():
 
 def mass_assignment():
     print("\n[ Mass Assignment ]")
-    admin = connect().users.find_one({"username": "admin"})
-    admin_id = str(admin["_id"])
+    alice = connect().users.find_one({"username": "alice"})
+    alice_id = str(alice["_id"])
 
     payload = {
         "email": "hacker@evil.com",
@@ -49,17 +49,18 @@ def mass_assignment():
     }
 
     print("Applying UNSAFE update...")
-    update_profile_unsafe(admin_id, payload)
-    print("Admin after UNSAFE:", connect().users.find_one({"_id": ObjectId(admin_id)}))
-
+    update_profile_unsafe(alice_id, payload)
+    print("Admin after UNSAFE:", connect().users.find_one({"_id": ObjectId(alice_id)}))
+    bob = connect().users.find_one({"username": "bob"})
+    bob_id = str(bob["_id"])
     payload = {
         "email": "hacker2@evil.com",
         "role": "admin",
         "is_superuser": True
     }
     print("\nApplying SAFE update...")
-    update_profile_safe(admin_id, payload)
-    print("Admin after SAFE:", connect().users.find_one({"_id": ObjectId(admin_id)}))
+    update_profile_safe(bob_id, payload)
+    print("Admin after SAFE:", connect().users.find_one({"_id": ObjectId(bob_id)}))
 
 
 # ---------------------------------------------------------------------------------------------
